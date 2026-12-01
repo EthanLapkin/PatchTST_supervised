@@ -1,3 +1,4 @@
+#THIS FILE WAS ALTERED
 from data_provider.data_factory import data_provider
 from exp.exp_basic import Exp_Basic
 from models import Informer, Autoformer, Transformer, DLinear, Linear, NLinear, PatchTST
@@ -67,7 +68,7 @@ class Exp_Main(Exp_Basic):
                 dec_inp = torch.cat([batch_y[:, :self.args.label_len, :], dec_inp], dim=1).float().to(self.device)
                 # encoder - decoder
                 if self.args.use_amp:
-                    with torch.amp.autocast('cuda'):
+                    with torch.amp.autocast(device_type='cuda'):#had to update deprecated function
                         if 'Linear' in self.args.model or 'TST' in self.args.model:
                             outputs = self.model(batch_x)
                         else:
@@ -115,7 +116,7 @@ class Exp_Main(Exp_Basic):
         criterion = self._select_criterion()
 
         if self.args.use_amp:
-            scaler = torch.amp.GradScaler('cuda')
+            scaler = torch.amp.GradScaler(device='cuda')#had to update deprecated function
             
         scheduler = lr_scheduler.OneCycleLR(optimizer = model_optim,
                                             steps_per_epoch = train_steps,
@@ -144,7 +145,7 @@ class Exp_Main(Exp_Basic):
 
                 # encoder - decoder
                 if self.args.use_amp:
-                    with torch.amp.autocast('cuda'):
+                    with torch.amp.autocast(device_type='cuda'):#altered to get rid of deprecated command
                         if 'Linear' in self.args.model or 'TST' in self.args.model:
                             outputs = self.model(batch_x)
                         else:
@@ -244,7 +245,7 @@ class Exp_Main(Exp_Basic):
                 dec_inp = torch.cat([batch_y[:, :self.args.label_len, :], dec_inp], dim=1).float().to(self.device)
                 # encoder - decoder
                 if self.args.use_amp:
-                    with torch.amp.autocast('cuda'):
+                    with torch.amp.autocast(device_type='cuda'):#altered to get rid of deprecated command
                         if 'Linear' in self.args.model or 'TST' in self.args.model:
                             outputs = self.model(batch_x)
                         else:
@@ -335,7 +336,7 @@ class Exp_Main(Exp_Basic):
                 dec_inp = torch.cat([batch_y[:, :self.args.label_len, :], dec_inp], dim=1).float().to(self.device)
                 # encoder - decoder
                 if self.args.use_amp:
-                    with torch.amp.autocast('cuda'):
+                    with torch.amp.autocast(device_type='cuda'):#altered to get rid of deprecated command
                         if 'Linear' in self.args.model or 'TST' in self.args.model:
                             outputs = self.model(batch_x)
                         else:
